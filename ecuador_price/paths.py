@@ -13,6 +13,7 @@ Layout (relative to the project root):
     UrbanTraitSelection/   the decomposition engine of Kemp et al. (git submodule)
     data/raw/              files as received from SRI / INEC (not in the repo)
     data/processed/        tables built by ecuador_price/build_db (not in the repo)
+    data/public/           the parish x month table with small cells suppressed (in the repo)
     results/               everything the analysis writes: tables, figures, videos
 
 Writing results somewhere else
@@ -69,6 +70,12 @@ ACTIVE_FIRMS_PARQUET = PROCESSED / "active_firms_dpa.parquet"
 CROSSWALK_AUDIT_CSV = PROCESSED / "parroquia_crosswalk_audit.csv"
 FIRM_REVENUE_PARQUET = PROCESSED / "firm_revenue_enriched_clean.parquet"   # THE analysis table
 FIRM_REVENUE_DROPPED_CSV = PROCESSED / "firm_revenue_enriched_dropped.csv"
+
+# Public table, in the repository (written by build_db/build_public_parish_month.py):
+# parish x month firms and real sales, parish-months with fewer than 3 firms removed.
+# Lets anyone run the decomposition without the SRI extract (--public-panel).
+PUBLIC = DATA / "public"
+PUBLIC_PARISH_MONTH_CSV = PUBLIC / "parish_month_panel_min3firms.csv"
 
 # --------------------------------------------------------------------------- #
 # Outputs

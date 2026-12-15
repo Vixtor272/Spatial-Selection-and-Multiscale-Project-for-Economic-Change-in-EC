@@ -1,7 +1,9 @@
 # Data
 
 Every **public** input file the code reads is included in `data/raw/`, exactly as
-downloaded. The one file that is **not included** is the SRI sales extract, delivered
+downloaded, and `data/public/` holds a parish × month table built from the SRI
+extract with small cells suppressed, enough to run the decomposition (see
+[`public/`](#public-the-table-you-can-run-on)). The one file that is **not included** is the SRI sales extract, delivered
 on request (first row of the table below). The parish shapefile (121 MB) is stored
 with Git LFS: install it (<https://git-lfs.com>) before cloning, or run
 `git lfs pull` afterwards. This page states, for every
@@ -19,7 +21,8 @@ Paths are the ones named in [`ecuador_price/paths.py`](../ecuador_price/paths.py
 data/
   geo_overrides.csv     in the repository (hand-edited corrections, see below)
   raw/                  files as received (public ones included; put the SRI extract here, with this name)
-  processed/            written by ecuador_price/build_db: do not edit by hand
+  processed/            written by ecuador_price/build_db: do not edit by hand (not in the repository)
+  public/               parish x month table, cells of fewer than 3 firms removed (in the repository)
 ```
 
 ## `raw/`: what to obtain
@@ -204,6 +207,30 @@ Run in this order (each step reads the output of the one before):
 `python -m ecuador_price.build_db.analyze_missing_matches` explains the dropped rows;
 its conclusions are written up in
 [`ecuador_price/build_db/missing_matches_report.md`](../ecuador_price/build_db/missing_matches_report.md).
+
+## `public/`: the table you can run on
+
+`parish_month_panel_min3firms.csv`, written by
+`python -m ecuador_price.build_db.build_public_parish_month` from the analysis table
+(step 2 above). It is exactly what `decomposition.monthly_table()` hands the
+decomposition, with one change:
+
+| column | meaning |
+| --- | --- |
+| `cod_parr` | DPA parish code, 6 digits (read it as text: it has leading zeros) |
+| `year`, `mes_i` | calendar year and month, 2017–2025 (the gaps of the firm counts apply, see above) |
+| `firms` | registered active private companies in the parish that month, summed over CIIU sections |
+| `sales` | their real sales that month, `V_VTX` × the year's IPC factor (constant 2025 USD) |
+
+**The change:** every parish-month with fewer than 3 firms is removed (the usual
+minimum-frequency rule of statistical disclosure control), so no row shows the sales
+of one or two identifiable companies. Of 88,728 parish-months, 15,098 (17 %) are
+removed; they hold 0.03 % of the sales. 909 of the 1,001 parishes keep at least one
+month. Nothing by activity or taxpayer type is published.
+
+`python -m ecuador_price.decomposition --public-panel` runs on this table and writes
+to `results/decomposition/<run>_public/`. The results are close to the thesis, not
+identical; the main README compares them.
 
 ## `geo_overrides.csv`
 

@@ -63,7 +63,8 @@ ecuador_price/         the code of this thesis
     videos/                the Loja zoom animations
 notebooks/             the analyses and figures of each thesis section
 tests/                 checks that run without any data
-data/                  the public input files, and how to obtain the SRI sales extract (not included)
+data/                  the public input files, a public parish x month table, and how to obtain
+                       the SRI sales extract (not included)
 results/               tables and figures produced by the code above
 thesis/                es/ (Spanish), en/ (English), figures/ (shared by both)
 ```
@@ -103,10 +104,38 @@ The tests confirm that the engine is the exact pinned version, and that on an
 invented economy the identities the thesis relies on hold to machine precision:
 total = selection + transmission, selection = the sum of its three scales, zero
 selection under proportional growth, and the exact split of the trait into firm
-count and sales per firm. One more test recomputes the headline numbers and is
-skipped when the data is not on the machine.
+count and sales per firm. Three more run the decomposition end to end on the public
+table in `data/public/` (see below). One last test recomputes the exact headline
+numbers of the thesis and is skipped when the SRI extract is not on the machine.
 
-## Reproduce the results
+## Run the decomposition without the SRI extract
+
+`data/public/parish_month_panel_min3firms.csv` is the table the decomposition
+receives: one row per parish × month with the number of firms and their real sales
+(constant 2025 USD). Parish-months with **fewer than 3 firms are removed**, so that no
+row shows the sales of one or two identifiable companies. Those rows are 17 % of the
+parish-months but 0.03 % of the sales.
+
+```bash
+python -m ecuador_price.decomposition --thesis-runs --public-panel   # writes results/decomposition/<run>_public/
+```
+
+The results are close to the thesis but not identical (population path, 2017 → 2023,
+per year; every window is in
+`results/decomposition/yearly_consecutive_2017_2023_public/decomposition_summary.csv`):
+
+| | thesis (full table) | public table |
+| --- | ---: | ---: |
+| total change | +0.0226 | +0.0245 |
+| selection | −0.0270 | −0.0249 |
+| selection between provinces | −0.0227 | −0.0219 |
+| transmission | +0.0496 | +0.0494 |
+
+In every yearly window and every path, selection and transmission keep the sign they
+have in the thesis. The notebooks and the tables by activity need the full analysis
+table, so they still require the extract.
+
+## Reproduce the results exactly
 
 Every public input file is already in `data/raw/`. The one file that is not is the
 SRI sales extract, delivered on request; [`data/README.md`](data/README.md) explains
@@ -120,6 +149,7 @@ python -m ecuador_price.build_db.prepare_sales_extract
 python -m ecuador_price.build_db.build_active_firms
 python -m ecuador_price.build_db.build_firm_revenue
 python -m ecuador_price.build_db.map_parroquias_sri_to_dpa   # CIIU 4-digit table, used by the resilience notebooks
+python -m ecuador_price.build_db.build_public_parish_month   # the public table in data/public/
 
 # 2. the decomposition: the three runs the thesis uses
 python -m ecuador_price.decomposition --thesis-runs

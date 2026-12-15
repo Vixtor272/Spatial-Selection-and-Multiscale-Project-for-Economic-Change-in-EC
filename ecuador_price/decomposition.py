@@ -173,12 +173,15 @@ class Settings:
     include_full_span: bool = True
     custom_windows: list = field(default_factory=list)
     export_per_unit: bool = True
+    public_panel: bool = False
 
     def run_name(self):
-        """Folder name of this run, e.g. "monthly_rolling12_2017_2023"."""
+        """Folder name of this run, e.g. "monthly_rolling12_2017_2023"
+        (with "_public" appended when it runs on the public table)."""
         mode_tag = (f"rolling{self.window_horizon}" if self.step_mode == "rolling"
                     else self.step_mode)
-        return f"{self.freq}_{mode_tag}_{self.year_start}_{self.year_end}"
+        name = f"{self.freq}_{mode_tag}_{self.year_start}_{self.year_end}"
+        return name + "_public" if self.public_panel else name
 
 
 # The three runs the thesis is built on.
@@ -341,6 +344,16 @@ def monthly_table(panel):
                  .agg(firms=("total_firms", "sum"),
                       sales=("real_sales", "sum"))
                  .sort_values(["cod_parr", "year", "mes_i"]))
+
+
+def load_public_monthly():
+    """The public parish x month table (data/public/), already in the shape
+    monthly_table() returns: firms and real sales (constant 2025 USD), with the
+    parish-months of fewer than 3 firms removed. Running on it gives results
+    close to, but not identical with, those of the thesis; see data/README.md."""
+    if not paths.PUBLIC_PARISH_MONTH_CSV.exists():
+        raise FileNotFoundError(f"{paths.PUBLIC_PARISH_MONTH_CSV} not found.")
+    return pd.read_csv(paths.PUBLIC_PARISH_MONTH_CSV, dtype={"cod_parr": str})
 
 
 def parish_period_table(monthly, freq):
@@ -677,11 +690,15 @@ def run(settings):
     print("paths: pop (log sales | firm growth), inc (sales level | sales growth), "
           "den (firm-count level | firm-count growth, Olley-Pakes parallel of inc)")
 
-    panel = load_real_panel()
-    monthly = monthly_table(panel)
+    if settings.public_panel:
+        monthly = load_public_monthly()
+        print(f"input: the public table {paths.PUBLIC_PARISH_MONTH_CSV.name} "
+              "(parish-months with fewer than 3 firms removed)")
+    else:
+        monthly = monthly_table(load_real_panel())
     pp = parish_period_table(monthly, freq)
     valid_cells = annual_valid_cells(monthly)
-    print(f"panel: {len(panel):,} rows -> {len(pp):,} parish-period cells; "
+    print(f"panel: {len(monthly):,} parish-months -> {len(pp):,} parish-period cells; "
           f"{len(valid_cells):,} annually-valid (parish, year) cells "
           f"(>= ${SALES_FLOOR:,.0f}/yr).")
 
@@ -757,10 +774,14 @@ def main():
                              '(may be repeated)')
     parser.add_argument("--summary-only", action="store_true",
                         help="skip the per-unit CSVs of every window")
+    parser.add_argument("--public-panel", action="store_true",
+                        help="run on the public table in data/public/ instead of the SRI "
+                             "extract; results go to <run>_public/")
     args = parser.parse_args()
 
     if args.thesis_runs:
         for settings in THESIS_RUNS:
+            settings.public_panel = args.public_panel
             run(settings)
         return
     run(Settings(freq=args.freq, step_mode=args.step_mode,
@@ -768,7 +789,8 @@ def main():
                  window_horizon=args.window_horizon, window_step=args.window_step,
                  include_full_span=not args.no_full_span,
                  custom_windows=[tuple(w) for w in args.custom_window],
-                 export_per_unit=not args.summary_only))
+                 export_per_unit=not args.summary_only,
+                 public_panel=args.public_panel))
 
 
 if __name__ == "__main__":
