@@ -17,10 +17,8 @@ Headline result, population path, 2017 → 2023, per year
 | ---: | ---: | ---: | ---: |
 | +0.0226 | −0.0270 | +0.0496 | −0.0227 (84 % of selection) |
 
-The two theses explain what these numbers mean and how far they can be trusted:
-[`thesis/es/tesis_bastidas.pdf`](thesis/es/tesis_bastidas.pdf) (Spanish, USFQ format, the
-full version) and [`thesis/en/thesis_bastidas.pdf`](thesis/en/thesis_bastidas.pdf)
-(English, IEEE format).
+This repository holds the code and the data needed to reproduce the results; the
+thesis document itself is submitted to USFQ and is not part of it.
 
 ## Credit: the engine is not mine
 
@@ -66,7 +64,6 @@ tests/                 checks that run without any data
 data/                  the public input files, a public parish x month table, and how to obtain
                        the SRI sales extract (not included)
 results/               tables and figures produced by the code above
-thesis/                es/ (Spanish), en/ (English), figures/ (shared by both)
 ```
 
 Three ways of looking at each window ("paths"), all from the same engine:
@@ -165,11 +162,6 @@ python -m ecuador_price.analysis.decomposition_figures      # where the change c
 python -m ecuador_price.plots.run_all all
 #    then run the notebooks in notebooks/, resilience_analysis.ipynb first
 #    (two others read the table it writes)
-
-# 5. copy the figures the theses use and recompile them (needs a LaTeX engine, e.g. tectonic)
-python thesis/sync_figures.py
-(cd thesis/en && tectonic -X compile thesis_bastidas.tex)
-(cd thesis/es && tectonic tesis_bastidas.tex)
 ```
 
 Any other window is one command, for example

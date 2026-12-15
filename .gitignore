@@ -20,6 +20,9 @@ data/raw/SRI_2015-2025_respaldo/
 data/raw/Respuesta_Tramite_*/
 data/processed/
 
+# --- the thesis document is submitted to USFQ, not published here ---
+thesis/
+
 # --- LaTeX build files ---
 *.aux
 *.log
