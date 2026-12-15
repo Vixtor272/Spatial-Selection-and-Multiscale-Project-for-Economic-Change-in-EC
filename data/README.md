@@ -1,6 +1,10 @@
 # Data
 
-The data is **not included** in this repository. This page states, for every
+Every **public** input file the code reads is included in `data/raw/`, exactly as
+downloaded. The one file that is **not included** is the SRI sales extract, delivered
+on request (first row of the table below). The parish shapefile (121 MB) is stored
+with Git LFS: install it (<https://git-lfs.com>) before cloning, or run
+`git lfs pull` afterwards. This page states, for every
 number in the thesis, where the data came from and what was done to it:
 
 1. [what to obtain](#raw-what-to-obtain), and from where;
@@ -14,7 +18,7 @@ Paths are the ones named in [`ecuador_price/paths.py`](../ecuador_price/paths.py
 ```
 data/
   geo_overrides.csv     in the repository (hand-edited corrections, see below)
-  raw/                  files as received: put them here, with these names
+  raw/                  files as received (public ones included; put the SRI extract here, with this name)
   processed/            written by ecuador_price/build_db: do not edit by hand
 ```
 
@@ -205,4 +209,4 @@ its conclusions are written up in
 
 A short hand-edited table read by `build_active_firms.py`: canton name aliases and
 the province–canton–parish names that cannot be matched to a DPA code
-automatically. It is the only data file in the repository.
+automatically. It is the only data file written by hand.

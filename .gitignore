@@ -13,10 +13,11 @@ __pycache__/
 legacy/
 local/
 
-# --- data: the SRI extract is delivered on request and is not redistributed.
-#     data/processed/ holds tables built from it; they are held back until
-#     sharing aggregates is confirmed (delete that line to publish them) ---
-data/raw/
+# --- data: the public raw files are tracked (the parish shapefile through Git LFS).
+#     The SRI sales extract is delivered on request and is not redistributed;
+#     data/processed/ holds tables built from it and is not published either. ---
+data/raw/SRI_2015-2025_respaldo/
+data/raw/Respuesta_Tramite_*/
 data/processed/
 
 # --- LaTeX build files ---

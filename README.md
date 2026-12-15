@@ -63,7 +63,7 @@ ecuador_price/         the code of this thesis
     videos/                the Loja zoom animations
 notebooks/             the analyses and figures of each thesis section
 tests/                 checks that run without any data
-data/                  how to obtain the data (the data itself is not included)
+data/                  the public input files, and how to obtain the SRI sales extract (not included)
 results/               tables and figures produced by the code above
 thesis/                es/ (Spanish), en/ (English), figures/ (shared by both)
 ```
@@ -108,8 +108,11 @@ skipped when the data is not on the machine.
 
 ## Reproduce the results
 
-The data is not in the repository; [`data/README.md`](data/README.md) explains what
-each file is and how to obtain it. With the files in `data/raw/`:
+Every public input file is already in `data/raw/`. The one file that is not is the
+SRI sales extract, delivered on request; [`data/README.md`](data/README.md) explains
+what each file is and how to obtain the extract. The largest public file (the parish
+shapefile, 121 MB) is stored with [Git LFS](https://git-lfs.com): install it before
+cloning, or run `git lfs pull` afterwards. With the extract in place:
 
 ```bash
 # 1. build the analysis table (parish x CIIU section x month: sales and firms)
@@ -163,6 +166,7 @@ vector maps of the masked-growth cases (their `.png` versions are included).
 ## Data and rights
 
 The sales extract was delivered by Ecuador's tax authority (SRI) on request and is
-not redistributed. No licence has been chosen for this repository yet: until one is
+not redistributed. The public files in `data/raw/` are included as published by the
+SRI, INEC and the Superintendencia de Bancos, and belong to them. No licence has been chosen for this repository yet: until one is
 added, all rights are reserved by the author, and the engine in
 `UrbanTraitSelection/` belongs to its authors.
