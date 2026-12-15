@@ -79,8 +79,8 @@ Three ways of looking at each window ("paths"), all from the same engine:
 ## Setup
 
 ```bash
-git clone --recursive <URL of this repository>
-cd <folder>
+git clone --recursive https://github.com/Vixtor272/Spatial-Selection-and-Multiscale-Project-for-Economic-Change-in-EC.git
+cd Spatial-Selection-and-Multiscale-Project-for-Economic-Change-in-EC
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
 ```
