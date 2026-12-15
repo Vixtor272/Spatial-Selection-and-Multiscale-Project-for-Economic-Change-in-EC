@@ -2,7 +2,7 @@
 
 **A multiscale Price-equation decomposition of Ecuador's formal economy, 2017–2023.**
 Undergraduate thesis of Victor Bastidas, Universidad San Francisco de Quito (USFQ), 2026.
-Thesis tutor: Pablo Astudillo Estévez. Mentor: Jordan T. Kemp.
+Thesis tutor: Pablo Astudillo Estévez. 
 
 When Ecuador's formal economy grows, does it grow because places improve on their
 own (*transmission*) or because firms are reallocated between places (*selection*)?
