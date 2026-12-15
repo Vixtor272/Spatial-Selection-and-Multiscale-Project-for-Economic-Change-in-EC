@@ -39,3 +39,6 @@ data/processed/
 results/story/masked_multiscale/case*.pdf
 *.key
 *.key/
+
+# --- other projects kept in this folder, not part of the thesis ---
+data/data Chile /
